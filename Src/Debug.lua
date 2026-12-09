@@ -112,4 +112,5 @@ QuestTimerHeader:SetPoint('TOPLEFT', 11, 11)
 local _, quest_timer_title = QuestTimerFrame:GetRegions()
 quest_timer_title:Hide()
 
-
+-- 升级自动截图
+BananaRegisterEvent('PLAYER_LEVEL_UP', Screenshot)

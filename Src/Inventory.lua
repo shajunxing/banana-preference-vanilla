@@ -45,7 +45,7 @@ sell_trash_button:SetScript(
                     if qty == 0 then
                         BananaPrint('Sell', bag_id, slot_index, item_link)
                         UseContainerItem(bag_id, slot_index)
-                        delay = 0.3
+                        delay = 0.2
                     end
                 end
                 slot_index = slot_index + 1
@@ -87,7 +87,7 @@ local function sell_all()
         if item_link then
             BananaPrint('Sell', bag_id, slot_index, item_link)
             UseContainerItem(bag_id, slot_index)
-            delay = 0.3
+            delay = 0.2
         else
             delay = 0
         end

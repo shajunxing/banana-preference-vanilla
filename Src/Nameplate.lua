@@ -65,8 +65,9 @@ local function on_target_nameplate_or_target_changed()
             BananaTargetNameplate:SetPoint('TOP', info.bar, 0, 0)
             BananaTargetNameplate:Show()
         else
-            BananaTargetNameplate:SetPoint('BOTTOM', WorldFrame, 'CENTER', 0, is_boss and 224 or 192)
-            BananaTargetNameplate:Show()
+            -- BananaTargetNameplate:SetPoint('BOTTOM', WorldFrame, 'CENTER', 0, is_boss and 224 or 192)
+            -- BananaTargetNameplate:Show()
+            BananaTargetNameplate:Hide()
         end
     else
         BananaTargetNameplate:Hide()

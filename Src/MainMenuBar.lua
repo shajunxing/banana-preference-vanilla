@@ -276,6 +276,7 @@ for i = 1, 10 do
 end
 ShapeshiftBarLeft:Hide()
 ShapeshiftBarMiddle:Hide()
+ShapeshiftBarMiddle.Show = BananaDummy
 ShapeshiftBarRight:Hide()
 for i = 1, 10 do
     -- UIParent.lua UIParent_ManageFramePositions() 里面会随MultiBarBottomLeft的显隐改变大小

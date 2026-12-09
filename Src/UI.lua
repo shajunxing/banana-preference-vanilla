@@ -1,4 +1,3 @@
-
 local function toggle_hud_frame()
     BananaSetShown(BananaHUDFrame, UIParent:IsShown())
 end
@@ -6,29 +5,26 @@ end
 function BananaHUDFrame_OnLoad()
     BananaOnUIParentToggle(toggle_hud_frame)
     toggle_hud_frame()
-    local this_name = this:GetName()
-    local crosshair_lines = {
-        [getglobal(this_name .. "CrosshairTop")] = "V",
-        [getglobal(this_name .. "CrosshairBottom")] = "V",
-        [getglobal(this_name .. "CrosshairLeft")] = "H",
-        [getglobal(this_name .. "CrosshairRight")] = "H"
-    }
     BananaOnCombatStateChanged(
         function(combat)
-            local t, r, g, b
+            local r, g, b = 0, 0, 0
+            local tl = 1
+            local tm = 1
+            local th = 1
             if combat then
-                t, r, g, b = 2, 1, 0, 0
-            else
-                t, r, g, b = 1, 0, 0, 0
+                r, g, b = 1, 0, 0
+                tl = 2
+                tm = 2
+                th = 4
             end
-            for line, orientation in crosshair_lines do
-                if orientation == "V" then
-                    line:SetWidth(t)
-                else
-                    line:SetHeight(t)
-                end
-                line:SetTexture(r, g, b)
-            end
+            BananaHUDFrameCrosshairTop:SetTexture(r, g, b)
+            BananaHUDFrameCrosshairBottom:SetTexture(r, g, b)
+            BananaHUDFrameCrosshairLeft:SetTexture(r, g, b)
+            BananaHUDFrameCrosshairRight:SetTexture(r, g, b)
+            BananaHUDFrameCrosshairTop:SetWidth(tl)
+            BananaHUDFrameCrosshairBottom:SetWidth(th)
+            BananaHUDFrameCrosshairLeft:SetHeight(tm)
+            BananaHUDFrameCrosshairRight:SetHeight(tm)
         end
     )
 end
@@ -69,4 +65,3 @@ ZoneTextFrame:ClearAllPoints() -- 默认是BOTTOM
 ZoneTextFrame:SetPoint('TOP', 0, 0)
 SubZoneTextFrame:ClearAllPoints() -- 默认是BOTTOM
 SubZoneTextFrame:SetPoint('TOP', 0, 0)
-

@@ -5,43 +5,65 @@
         <Layers>
             <Layer level="BACKGROUND">
                 <Texture name="$parentCrosshairTop">
+                    <Size x="2" y="2"/>
                     <Anchors>
                         <Anchor point="TOP"/>
-                        <Anchor point="BOTTOM" relativePoint="CENTER"/>
+                        <Anchor point="BOTTOM" relativePoint="TOP">
+                            <Offset x="0" y="-128"/>
+                        </Anchor>
                     </Anchors>
+                    <Color r="1" g="1" b="1" />
                     <Gradient orientation="VERTICAL">
                         <MinColor r="1" g="1" b="1" a="0" />
                         <MaxColor r="1" g="1" b="1" a="1" />
                     </Gradient>
                 </Texture>
                 <Texture name="$parentCrosshairBottom">
+                    <Size x="2" y="2"/>
                     <Anchors>
-                        <Anchor point="TOP" relativePoint="CENTER"/>
-                        <Anchor point="BOTTOM"/>
+                        <Anchor point="TOP" relativePoint="CENTER">
+                            <Offset x="0" y="-4"/>
+                        </Anchor>
+                        <Anchor point="BOTTOM" relativePoint="CENTER">
+                            <Offset x="0" y="-96"/>
+                        </Anchor>
                     </Anchors>
+                    <Color r="1" g="1" b="1" />
                     <Gradient orientation="VERTICAL">
-                        <MinColor r="1" g="1" b="1" a="1" />
-                        <MaxColor r="1" g="1" b="1" a="0" />
+                        <MinColor r="1" g="1" b="1" a="0" />
+                        <MaxColor r="1" g="1" b="1" a="1" />
                     </Gradient>
                 </Texture>
                 <Texture name="$parentCrosshairLeft">
+                    <Size x="2" y="2"/>
                     <Anchors>
-                        <Anchor point="LEFT"/>
-                        <Anchor point="RIGHT" relativePoint="CENTER"/>
+                        <Anchor point="LEFT" relativePoint="CENTER">
+                            <Offset x="-192" y="0"/>
+                        </Anchor>
+                        <Anchor point="RIGHT" relativePoint="CENTER">
+                            <Offset x="-8" y="0"/>
+                        </Anchor>
                     </Anchors>
-                    <Gradient orientation="HORIZONTAL">
-                        <MinColor r="1" g="1" b="1" a="1" />
-                        <MaxColor r="1" g="1" b="1" a="0" />
-                    </Gradient>
-                </Texture>
-                <Texture name="$parentCrosshairRight">
-                    <Anchors>
-                        <Anchor point="LEFT" relativePoint="CENTER"/>
-                        <Anchor point="RIGHT"/>
-                    </Anchors>
+                    <Color r="1" g="1" b="1" />
                     <Gradient orientation="HORIZONTAL">
                         <MinColor r="1" g="1" b="1" a="0" />
                         <MaxColor r="1" g="1" b="1" a="1" />
+                    </Gradient>
+                </Texture>
+                <Texture name="$parentCrosshairRight">
+                    <Size x="2" y="2"/>
+                    <Anchors>
+                        <Anchor point="LEFT" relativePoint="CENTER">
+                            <Offset x="8" y="0"/>
+                        </Anchor>
+                        <Anchor point="RIGHT" relativePoint="CENTER">
+                            <Offset x="192" y="0"/>
+                        </Anchor>
+                    </Anchors>
+                    <Color r="1" g="1" b="1" />
+                    <Gradient orientation="HORIZONTAL">
+                        <MinColor r="1" g="1" b="1" a="1" />
+                        <MaxColor r="1" g="1" b="1" a="0" />
                     </Gradient>
                 </Texture>
             </Layer>

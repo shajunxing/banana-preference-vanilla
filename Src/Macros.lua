@@ -28,16 +28,13 @@ OBM['WARLOCK'] = function()
         return
     end
     PetAttack() -- pet需要拉仇恨
-    if IsPlayerCastingOrChanneling() then
-        return
-    end
     local in_combat = UnitAffectingCombat('player')
     local mana_percent = UnitManaPercent('player')
     if (not in_combat and mana_percent < 0.9) or (in_combat and mana_percent < 0.5) then
         Cast('Dark Pact')
     end
-    CastAura('Corruption')
     CastAura('Curse of Agony')
+    CastAura('Corruption')
     CastAura('Siphon Life')
     if UnitHasBuff('player', 'Shadow Trance') then
         Cast('Shadow Bolt')
@@ -46,7 +43,10 @@ OBM['WARLOCK'] = function()
     local player_mana_percent = UnitManaPercent('player')
     local pet_health_percent = UnitHealthPercent('pet')
     local target_mana_percent = UnitManaPercent('target')
-    if pet_health_percent < 0.7 and player_health_percent > pet_health_percent then
+    if IsPlayerCastingOrChanneling() then
+        return
+    end
+    if pet_health_percent < 0.5 and player_health_percent > pet_health_percent then
         Cast('Health Funnel')
     end
     if player_health_percent < 0.8 and is_target_can_be_drained_life() and player_mana_percent > 0.2 then
@@ -63,36 +63,17 @@ OBM['HUNTER'] = function()
     TargetEnemy()
     StartAttack()
     PetAttack()
-    if LFTlft then
+    if LFT then
         -- 乌龟服
-        -- 乌龟服的孤狼守护魔耗太高，不自动施放
-        if InMeleeDistance() or UnitHasBuff('player', 'Aspect of the Wolf') then
-            if UnitIsPlayer('target') then
-                CastAura('Wing Clip')
+        SelfCastAura('Aspect of the Wolf')
+        local player_mana_abundant = UnitManaPercent('player') > 0.5
+        if not UnitHasDebuff('target', 'Viper Sting') then
+            if (not UnitHasDebuff('target', 'Serpent Sting')) or player_mana_abundant then
+                Cast('Mongoose Bite')
             end
+        end
+        if player_mana_abundant then
             Cast('Raptor Strike')
-            Cast('Mongoose Bite')
-            Cast('Counterattack')
-        else
-            if not (UnitHasDebuff('target', 'Serpent Sting') or UnitHasDebuff('target', 'Scorpid Sting') or UnitHasDebuff('target', 'Viper Sting')) and UnitCreatureType('target') ~= 'Elemental' and UnitCreatureType('target') ~= 'Mechanical' then
-                -- 毒蝎钉刺手动施放
-                if UnitMana('target') > 8 and UnitPowerType('target') == 0 and UnitLevel('player') >= 36 then
-                    Cast('Viper Sting')
-                else
-                    Cast('Serpent Sting')
-                end
-            end
-            CastAura("Hunter's Mark")
-            Cast('Arcane Shot')
-        end
-        if UnitIsUnit('targettarget', 'player') then
-            Cast('Growl')
-        end
-        if UnitMana('pet') > 50 then
-            Cast('Bite')
-        end
-        if UnitMana('pet') > 75 then
-            Cast('Claw')
         end
         if UnitAffectingCombat('player') then
             Cast('Bestial Wrath')
@@ -110,7 +91,12 @@ OBM['HUNTER'] = function()
             Cast('Mongoose Bite')
             Cast('Counterattack')
         else
-            if not (UnitHasDebuff('target', 'Serpent Sting') or UnitHasDebuff('target', 'Scorpid Sting') or UnitHasDebuff('target', 'Viper Sting')) and UnitCreatureType('target') ~= 'Elemental' and UnitCreatureType('target') ~= 'Mechanical' then
+            if
+                not (UnitHasDebuff('target', 'Serpent Sting') or UnitHasDebuff('target', 'Scorpid Sting') or
+                    UnitHasDebuff('target', 'Viper Sting')) and
+                    UnitCreatureType('target') ~= 'Elemental' and
+                    UnitCreatureType('target') ~= 'Mechanical'
+             then
                 -- 毒蝎钉刺手动施放
                 if UnitMana('target') > 8 and UnitPowerType('target') == 0 and UnitLevel('player') >= 36 then
                     Cast('Viper Sting')
@@ -181,8 +167,8 @@ function BananaHunterHeal()
     end
 end
 
-function BananaDruidAttack()
-    if UnitHealth('player') < (UnitHealthMax('player') * 0.8) then
+OBM['DRUID'] = function()
+    if UnitHealthPercent('player') < UnitManaPercent('player') then
         SelfCastAura('Rejuvenation')
     end
     SelfCastAura('Mark of the Wild')
@@ -192,39 +178,24 @@ function BananaDruidAttack()
     CastAura('Moonfire')
 end
 
-function BananaWarriorAttack()
-    TargetEnemy()
-    StartAttack()
-    SelfCastAura('Battle Shout')
-    Cast('Overpower')
-    CastAura('Rend')
-    Cast('Heroic Strike')
-end
-
-function BananaPaladinAttack()
-    TargetEnemy()
-    StartAttack()
-    SelfCastAura('Blessing of Might')
-    SelfCastAura('Seal of Righteousness')
-    Cast('Judgement')
-end
-
-function BananaRogueAttack()
-    if (GetComboPoints() > 0) and (not UnitHasBuff('player', 'Slice and Dice')) then
-        Cast('Slice and Dice')
-    end
-    Cast('Sinister Strike')
-end
-
 OBM['PALADIN'] = function()
-    SelfCastAura('Blessing of Wisdom')
+    -- SelfCastAura('Blessing of Wisdom')
+    -- TargetEnemy()
+    -- StartAttack()
+    -- if not UnitHasDebuff('target', 'Judgement of Wisdom') then
+    --     SelfCastAura('Seal of Wisdom')
+    --     Cast('Judgement')
+    -- else
+    --     SelfCastAura('Seal of Command')
+    -- end
     TargetEnemy()
     StartAttack()
-    if not UnitHasDebuff('target', 'Judgement of Wisdom') then
-        SelfCastAura('Seal of Wisdom')
-        Cast('Judgement')
+    SelfCastAura('Devotion Aura')
+    SelfCastAura('Blessing of Might')
+    if IsSpellKnown('Seal of the Crusader') then
+        SelfCastAura('Seal of the Crusader')
     else
-        SelfCastAura('Seal of Command')
+        SelfCastAura('Seal of Righteousness')
     end
     if UnitManaPercent('player') > 0.5 then
         Cast('Judgement')
@@ -234,12 +205,32 @@ end
 OBM['WARRIOR'] = function()
     TargetEnemy()
     StartAttack()
-    -- SelfCastAura('Shield Block')
-    Cast('Bloodrage')
+    Cast('Charge')
+    Cast('Overpower')
     CastAura('Rend')
-    Cast('Shield Slam')
-    Cast('Revenge')
-    if UnitMana('player') > 32 then
-        Cast('Heroic Strike')
+    -- Cast('Heroic Strike')
+    -- Cast('Slam')
+    Cast('Execute')
+    SelfCastAura('Battle Shout')
+    if UnitAffectingCombat('player') then
+        Cast('Bloodrage') -- will force into combat state and disable charging
     end
+    -- FOR AOE
+    -- TargetEnemy()
+    -- StartAttack()
+    -- Cast('Charge')
+    -- Cast('Bloodrage')
+    -- Cast('Cleave')
+    -- -- Cast('Thunder Clap')
+    -- Cast('Overpower')
+end
+
+OBM['PRIEST'] = function()
+    TargetEnemy()
+    StartAttack()
+    SelfCastAura('Power Word: Fortitude')
+    if UnitHealthPercent('player') < UnitManaPercent('player') then
+        SelfCastAura('Power Word: Shield')
+    end
+    CastAura('Shadow Word: Pain')
 end

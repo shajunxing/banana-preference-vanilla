@@ -11,15 +11,15 @@
         <Frames>
             <Frame name="$parentBuffFrame" inherits="BananaAuraFrameTemplate">
                 <Anchors>
-                    <Anchor point="TOP" relativePoint="BOTTOM">
-                        <Offset x="0" y="-5"/>
+                    <Anchor point="BOTTOM" relativePoint="TOP">
+                        <Offset x="0" y="5"/>
                     </Anchor>
                 </Anchors>
             </Frame>
             <Frame name="$parentDebuffFrame" inherits="BananaAuraFrameTemplate">
                 <Anchors>
-                    <Anchor point="BOTTOM" relativePoint="TOP">
-                        <Offset x="0" y="5"/>
+                    <Anchor point="TOP" relativePoint="BOTTOM">
+                        <Offset x="0" y="-5"/>
                     </Anchor>
                 </Anchors>
             </Frame>
@@ -57,15 +57,15 @@
         <Frames>
             <Frame name="$parentBuffFrame" inherits="BananaAuraFrameTemplate">
                 <Anchors>
-                    <Anchor point="TOP" relativePoint="BOTTOM">
-                        <Offset x="0" y="-5"/>
+                    <Anchor point="BOTTOM" relativePoint="TOP">
+                        <Offset x="0" y="5"/>
                     </Anchor>
                 </Anchors>
             </Frame>
             <Frame name="$parentDebuffFrame" inherits="BananaAuraFrameTemplate">
                 <Anchors>
-                    <Anchor point="BOTTOM" relativePoint="TOP">
-                        <Offset x="0" y="5"/>
+                    <Anchor point="TOP" relativePoint="BOTTOM">
+                        <Offset x="0" y="-5"/>
                     </Anchor>
                 </Anchors>
             </Frame>

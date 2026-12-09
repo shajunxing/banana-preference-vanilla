@@ -258,25 +258,29 @@ local ui_error_message_handlers = {
     [SPELL_FAILED_NOT_STANDING] = function()
         DoEmote('STAND')
     end,
-    [SPELL_FAILED_NOT_MOUNTED] = Dismount,
-    [ERR_ATTACK_MOUNTED] = Dismount,
-    [ERR_TAXIPLAYERALREADYMOUNTED] = Dismount,
-    [ERR_CANT_INTERACT_SHAPESHIFTED] = CancelForm,
-    [ERR_MOUNT_SHAPESHIFTED] = CancelForm,
-    [ERR_NOT_WHILE_SHAPESHIFTED] = CancelForm,
-    [ERR_NO_ITEMS_WHILE_SHAPESHIFTED] = CancelForm,
-    [ERR_TAXIPLAYERSHAPESHIFTED] = CancelForm,
-    [SPELL_FAILED_NOT_SHAPESHIFT] = CancelForm,
-    [SPELL_FAILED_NO_ITEMS_WHILE_SHAPESHIFTED] = CancelForm,
-    [SPELL_NOT_SHAPESHIFTED] = CancelForm,
-    [SPELL_NOT_SHAPESHIFTED_NOSPACE] = CancelForm
+    [SPELL_FAILED_NOT_MOUNTED] = 'Dismount',
+    [ERR_ATTACK_MOUNTED] = 'Dismount',
+    [ERR_TAXIPLAYERALREADYMOUNTED] = 'Dismount',
+    [ERR_CANT_INTERACT_SHAPESHIFTED] = 'CancelForm',
+    [ERR_MOUNT_SHAPESHIFTED] = 'CancelForm',
+    [ERR_NOT_WHILE_SHAPESHIFTED] = 'CancelForm',
+    [ERR_NO_ITEMS_WHILE_SHAPESHIFTED] = 'CancelForm',
+    [ERR_TAXIPLAYERSHAPESHIFTED] = 'CancelForm',
+    [SPELL_FAILED_NOT_SHAPESHIFT] = 'CancelForm',
+    [SPELL_FAILED_NO_ITEMS_WHILE_SHAPESHIFTED] = 'CancelForm',
+    [SPELL_NOT_SHAPESHIFTED] = 'CancelForm',
+    [SPELL_NOT_SHAPESHIFTED_NOSPACE] = 'CancelForm'
 }
 BananaRegisterEvent(
     'UI_ERROR_MESSAGE',
     function(ev, msg)
         local handler = ui_error_message_handlers[msg]
         if handler then
-            handler()
+            if type(handler) == 'function' then
+                handler()
+            elseif type(handler) == 'string' then
+                getglobal(handler)() -- 此处用函数名取函数是因为TurtlePatch.lua里面会替换掉Dismount，如果直接调用函数，那么依旧是替换之前的函数
+            end
         end
     end
 )
@@ -344,4 +348,19 @@ BananaRegisterEvent('SPELLCAST_CHANNEL_STOP', BananaPrint)
 ]]
 function IsPlayerCastingOrChanneling()
     return CastingBarFrame.casting or CastingBarFrame.channeling
+end
+
+function IsSpellKnown(name)
+    name = L(name)
+    local idx = 1
+    while true do
+        local sn, sr = GetSpellName(idx, BOOKTYPE_SPELL)
+        if not sn then
+            break
+        elseif sn == name then
+            return true
+        end
+        idx = idx + 1
+    end
+    return false
 end
